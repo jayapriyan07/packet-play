@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --fog-bg: #f1f5f9;
+    --fog-surface: rgba(255, 255, 255, 0.96);
+    --fog-surface-alt: rgba(248, 250, 252, 0.96);
+    --fog-surface-subtle: rgba(226, 232, 240, 0.9);
+    --fog-border: rgba(15, 23, 42, 0.12);
+    --fog-border-strong: rgba(15, 23, 42, 0.22);
+    --fog-text: #0f172a;
+    --fog-text-secondary: #334155;
+    --fog-text-muted: #64748b;
+    --fog-primary: #d97706;
+    --fog-primary-ink: #ffffff;
+    --fog-accent: #0d9488;
+    --fog-header-bg: rgba(255, 255, 255, 0.9);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --fog-bg: #0b0e14;
+    --fog-surface: rgba(19, 24, 34, 0.94);
+    --fog-surface-alt: rgba(11, 14, 20, 0.92);
+    --fog-surface-subtle: rgba(26, 32, 46, 0.94);
+    --fog-border: rgba(255, 255, 255, 0.1);
+    --fog-border-strong: rgba(255, 255, 255, 0.18);
+    --fog-text: #f4f6fa;
+    --fog-text-secondary: #cbd5e1;
+    --fog-text-muted: #94a3b8;
+    --fog-primary: #fbbf24;
+    --fog-primary-ink: #0b0e14;
+    --fog-accent: #2dd4bf;
+    --fog-header-bg: rgba(11, 14, 20, 0.9);
+  }
+
+  html,
+  body {
+    background-color: var(--fog-bg);
+    color: var(--fog-text);
+    font-family: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: contain;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.fog-card {
+  background-color: var(--fog-surface);
+  border: 1px solid var(--fog-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fog-subcard {
+  background-color: var(--fog-surface-alt);
+  border: 1px solid var(--fog-border);
+}
+
+.fog-btn-secondary {
+  background-color: var(--fog-surface-subtle);
+  border: 1px solid var(--fog-border-strong);
+  color: var(--fog-text);
+}
+
+.fog-btn-secondary:hover {
+  filter: brightness(1.06);
+}
+
+.fog-input {
+  background-color: var(--fog-surface-alt);
+  border: 1px solid var(--fog-border-strong);
+  color: var(--fog-text);
+}
+
+.fog-input::placeholder {
+  color: var(--fog-text-muted);
+}
+
+.fog-header {
+  background-color: var(--fog-header-bg);
+  border-color: var(--fog-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fog-text {
+  color: var(--fog-text);
+}
+
+.fog-text-secondary {
+  color: var(--fog-text-secondary);
+}
+
+.fog-text-muted {
+  color: var(--fog-text-muted);
+}
+
+@keyframes floatUpReaction {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-68px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-96px) scale(0.92);
+  }
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translateY(-10px) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(150px) rotate(320deg);
+  }
+}
+
+@keyframes lampGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatUpReaction 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-confetti-drop {
+  animation: confettiDrop 1.8s ease-out forwards;
+}
+
+.animate-lamp-glow {
+  animation: lampGlowPulse 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

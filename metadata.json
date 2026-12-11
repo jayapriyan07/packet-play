@@ -1,0 +1,6 @@
+{
+  "name": "Friends Offline Games",
+  "description": "Play turn-by-turn games with friends without internet using short text packets, SMS, and QR codes.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
